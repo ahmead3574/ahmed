@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Hub | Connect With Me</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #3a7bd5, #00d2ff);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header {
+            background: linear-gradient(to right, #25D366, #128C7E);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .contact-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+            border-left: 5px solid transparent;
+        }
+        
+        .contact-item:hover {
+            background-color: #e9f7fe;
+            transform: translateX(10px);
+            border-left: 5px solid #3a7bd5;
+        }
+        
+        .contact-item.active {
+            background-color: #e8f5e9;
+            border-left: 5px solid #25D366;
+        }
+        
+        .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .phone-icon {
+            background: linear-gradient(to right, #25D366, #128C7E);
+        }
+        
+        .whatsapp-icon {
+            background: linear-gradient(to right, #25D366, #128C7E);
+        }
+        
+        .email-icon {
+            background: linear-gradient(to right, #D44638, #EA4335);
+        }
+        
+        .facebook-icon {
+            background: linear-gradient(to right, #1877F2, #0A5BC4);
+        }
+        
+        .instagram-icon {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+        
+        .contact-details {
+            flex-grow: 1;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .contact-details p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        
+        .contact-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a2a6c;
+            word-break: break-all;
+        }
+        
+        .whatsapp-value, .phone-value {
+            color: #128C7E;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .call-btn {
+            background-color: #3a7bd5;
+        }
+        
+        .call-btn:hover {
+            background-color: #1a2a6c;
+            box-shadow: 0 5px 15px rgba(58, 123, 213, 0.3);
+        }
+        
+        .inactive-btn {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+        
+        .inactive-btn:hover {
+            background-color: #808080;
+            box-shadow: none;
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .note {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #555;
+            border-left: 4px solid #3a7bd5;
+        }
+        
+        .note strong {
+            color: #1a2a6c;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+            }
+            
+            .icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .btn-container {
+                justify-content: center;
+            }
+            
+            .contact-details h3 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-value {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>Connect With Me</h1>
+                <p>Get in touch through any of these channels</p>
+            </div>
+            
+            <div class="content">
+                <div class="contact-section">
+                    <!-- Phone Number -->
+                    <div class="contact-item active">
+                        <div class="icon phone-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone Number</h3>
+                            <p>Call me directly</p>
+                            <div class="contact-value phone-value">01011489281</div>
+                            <div class="btn-container">
+                                <a href="tel:01011489281" class="action-btn call-btn">
+                                    <i class="fas fa-phone-alt"></i> Call Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp -->
+                    <div class="contact-item">
+                        <div class="icon whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>WhatsApp</h3>
+                            <p>Message me on WhatsApp</p>
+                            <div class="contact-value whatsapp-value">01011489281</div>
+                            <div class="btn-container">
+                                <a href="https://wa.me/2001011489281" target="_blank" class="action-btn whatsapp-btn">
+                                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                                </a>
+                                <a href="https://api.whatsapp.com/send?phone=2001011489281" target="_blank" class="action-btn whatsapp-btn">
+                                    <i class="fas fa-comment-alt"></i> Send Message
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email (Placeholder) -->
+                    <div class="contact-item">
+                        <div class="icon email-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email Address</h3>
+                            <p>Send me an email</p>
+                            <div class="contact-value">Add your email later</div>
+                            <div class="btn-container">
+                                <a href="#" class="action-btn inactive-btn">
+                                    <i class="fas fa-envelope"></i> Email (Not Set)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Facebook (Placeholder) -->
+                    <div class="contact-item">
+                        <div class="icon facebook-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Facebook</h3>
+                            <p>Connect on Facebook</p>
+                            <div class="contact-value">Add your Facebook later</div>
+                            <div class="btn-container">
+                                <a href="#" class="action-btn inactive-btn">
+                                    <i class="fab fa-facebook-f"></i> Facebook (Not Set)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Instagram (Placeholder) -->
+                    <div class="contact-item">
+                        <div class="icon instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Instagram</h3>
+                            <p>Follow on Instagram</p>
+                            <div class="contact-value">Add your Instagram later</div>
+                            <div class="btn-container">
+                                <a href="#" class="action-btn inactive-btn">
+                                    <i class="fab fa-instagram"></i> Instagram (Not Set)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> Currently only phone and WhatsApp are set up. Email, Facebook, and Instagram are placeholders that you can update later by editing the HTML code. The WhatsApp links are configured for the Egyptian phone number format (+20).</p>
+                </div>
+            </div>
+            
+            <footer>
+                <p>Contact Hub &copy; 2023 | Designed for Easy Communication</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Add click effects to contact items
+        document.querySelectorAll('.contact-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.contact-item').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // If it's a clickable item with a link, follow the first link
+                const firstLink = this.querySelector('a.action-btn:not(.inactive-btn)');
+                if (firstLink && !this.classList.contains('inactive')) {
+                    // Don't follow link immediately, let user decide which button to click
+                }
+            });
+        });
+        
+        // Add animation to icons on hover
+        document.querySelectorAll('.icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.1) rotate(5deg)';
+            });
+            
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Simple notification for inactive buttons
+        document.querySelectorAll('.inactive-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('This feature is not set up yet. You can add your details in the HTML code.');
+            });
+        });
+    </script>
+</body>
+</html>
